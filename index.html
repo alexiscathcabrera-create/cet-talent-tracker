@@ -6,7 +6,6 @@
 <meta name="description" content="How well positioned is the United States to develop, attract and retain the research talent behind semiconductors, quantum computing and biotechnology?">
 <meta property="og:title" content="The Future of America's Science and Technology Talent">
 <meta property="og:description" content="Exploratory tracker of research talent in three critical and emerging technology fields.">
-<title>CET Talent Tracker</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -16,8 +15,8 @@
    COLOUR #fcfdff ground, #500600 oxblood ink and US marks, #da0001 red for China and alerts, #ab9893 warm grey for quiet marks and rules
    TYPE Inter Tight (display, figures) + IBM Plex Sans (text)
    LAYOUT laptop: title and key figures across the top, hero chart full width beneath; phone: title, chart, figures stacked */
-:root{color-scheme:light dark;--bg:light-dark(#fcfdff,#140605);--ink:light-dark(#1d0a08,#f4eceb);--ox:light-dark(#500600,#e9b8b1);--red:light-dark(#da0001,#ff4a3d);--grey:light-dark(#ab9893,#8f7c77);--soft:light-dark(#f4efee,#22100e);--rule:light-dark(#e3dbd9,#3a2522);--mute:light-dark(#6e5a55,#b9a7a2)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light only;--bg:light-dark(#fcfdff,#140605);--ink:light-dark(#1d0a08,#f4eceb);--ox:light-dark(#500600,#e9b8b1);--red:light-dark(#da0001,#ff4a3d);--grey:light-dark(#ab9893,#8f7c77);--soft:light-dark(#f4efee,#22100e);--rule:light-dark(#e3dbd9,#3a2522);--mute:light-dark(#6e5a55,#b9a7a2)}
+
 *{box-sizing:border-box;min-width:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip;margin:0}
 h1,h2,h3,.num{font-family:"Inter Tight","IBM Plex Sans",sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
@@ -29,7 +28,6 @@ a{color:var(--red)}
 .band{padding-block:clamp(32px,4.5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
 .alt{background:var(--soft)}
-.draft{background:var(--red);color:#fff;font-size:14px;text-align:center;padding:8px 16px}
 nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
 nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding-block:12px}
 .links{display:contents}
@@ -142,8 +140,6 @@ footer .credit{display:inline-block;margin-top:8px}footer a{color:inherit}
 </head>
 <body>
 
-
-<div class="draft">Draft for review. Figures are preliminary and the page is not yet for circulation.</div>
 
 <nav><div class="wrap"><b>CET Talent <i>Tracker</i></b><span class="links"><a href="#findings">Findings</a><a href="#fields">Fields</a><a href="#moves">Who left</a><a href="#pipeline">Domestic pipeline</a><a href="#policy">Policy</a><a href="#method">Methodology</a></span></div></nav>
 
