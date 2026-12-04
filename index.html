@@ -129,6 +129,29 @@ svg text{font-family:"IBM Plex Sans",sans-serif;font-size:14px;fill:var(--ink);p
 @media (max-width:1000px){.msplit{display:block}}
 .mcols{columns:2;column-gap:48px;margin-top:16px}.mcols p{margin:0 0 12px;break-inside:avoid-column;max-width:none}.mlist{margin:0;padding-left:20px}.mlist li{margin:0 0 12px;break-inside:avoid-column}.mlist b{color:var(--ox)}
 @media (max-width:800px){.mcols{columns:1}}
+.futD,.ax .sm,.ftabs .sm{display:none}
+@media(max-width:600px){
+#futgrid{display:flex;flex-direction:column;gap:0}
+#futgrid>div{display:contents}
+#futgrid>div>*{order:3;min-width:0}
+#futgrid #proj{align-self:stretch;width:100%}
+#futgrid .fh{order:1}
+#futgrid .quad{order:2;grid-template-columns:1.5em minmax(0,1fr) minmax(0,1fr);gap:6px;margin:10px 0 6px}
+#futgrid #futT{order:4;margin:18px 0 4px}
+#futgrid .futD{order:4;display:block;margin:0;font-size:15px;line-height:1.5}
+#futgrid #fieldNote{order:5}
+#futgrid .projnote{order:6}
+.quad .cell{min-height:0;padding:10px 9px}
+.quad .cell[aria-pressed=true]{padding:9px 8px}
+.quad .cell h4{margin:0;font-size:14px;line-height:1.25}
+.quad .cell .d,.ax .lg,.ftabs .lg{display:none}
+.ax .sm,.ftabs .sm{display:inline}
+.ax{font-size:12px;line-height:1.25}
+#futgrid .ftabs{margin:4px 0 2px}
+.ftabs button{font-size:13px;padding:5px 10px;min-height:34px}
+.fread{margin:8px 0 4px;gap:8px}
+.fread .num{font-size:22px}
+}
 .limits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 40px;margin-top:20px}
 .limits div{font-size:15px;border-top:1px solid var(--rule);padding-top:12px}
 .limits b{color:var(--ox)}
@@ -218,26 +241,27 @@ footer .credit{display:inline-block;margin-top:8px}footer a{color:inherit}
     <p>If national math scores keep their decade-long slide, fewer students reach the top tier that feeds science PhDs. Our illustrative projection, scaling today's roughly 27,000 US-citizen and permanent-resident science and engineering PhDs by cohort size and by the share of 8th graders scoring in the historic top tenth on the National Assessment of Educational Progress (NAEP), gives a middle case of about <b>19% fewer</b> domestic PhDs by 2040.</p>
     <p>If the top tail holds even as averages fall, the number stays roughly flat. That link between average scores and the top tail is the assumption that matters most, and it is not yet estimated.</p>
   </div>
-  <div class="two">
+  <div class="two" id="futgrid">
     <div>
-      <h3 style="color:var(--ox)">Four futures for the talent system</h3>
-      <p class="cap">Two uncertainties set the frame: whether US math achievement recovers, and whether the country stays open to international talent. Select a future to see its projection.</p>
+      <h3 style="color:var(--ox)" class="fh">Four futures for the talent system</h3>
+      <p class="cap fh">Two uncertainties set the frame: whether US math achievement recovers, and whether the country stays open to international talent. Select a future to see its projection.</p>
       <div class="quad" role="group" aria-label="Choose a future">
         <div></div><div class="ax">Open to international talent</div><div class="ax">Closed to international talent</div>
-        <div class="ax v">Math scores improve</div>
-        <button class="cell" data-m="up" data-f="open"><h4>Both pipelines strong</h4>A growing domestic top tier and continued global inflows reinforce each other.</button>
-        <button class="cell" data-m="up" data-f="closed"><h4>Homegrown recovery</h4>Domestic gains partly offset lost inflows, but take 15 years or more to reach the PhD pipeline.</button>
-        <div class="ax v">Math scores keep declining</div>
-        <button class="cell" data-m="down" data-f="open"><h4>Imported strength</h4>Immigration fills a shrinking domestic top tier, leaving the system exposed to visa policy and rival countries' pull.</button>
-        <button class="cell risk" data-m="down" data-f="closed"><h4>Both pipelines thin</h4>Falling domestic supply and restricted inflows compound.</button>
+        <div class="ax v"><span class="lg">Math scores improve</span><span class="sm">Math up</span></div>
+        <button class="cell" data-m="up" data-f="open"><h4>Both pipelines strong</h4><span class="d">A growing domestic top tier and continued global inflows reinforce each other.</span></button>
+        <button class="cell" data-m="up" data-f="closed"><h4>Homegrown recovery</h4><span class="d">Domestic gains partly offset lost inflows, but take 15 years or more to reach the PhD pipeline.</span></button>
+        <div class="ax v"><span class="lg">Math scores keep declining</span><span class="sm">Math down</span></div>
+        <button class="cell" data-m="down" data-f="open"><h4>Imported strength</h4><span class="d">Immigration fills a shrinking domestic top tier, leaving the system exposed to visa policy and rival countries' pull.</span></button>
+        <button class="cell risk" data-m="down" data-f="closed"><h4>Both pipelines thin</h4><span class="d">Falling domestic supply and restricted inflows compound.</span></button>
       </div>
       <div class="projnote"><b>How the projection works.</b>Actual counts: National Science Foundation, <a href="https://ncses.nsf.gov/pubs/nsf25349/assets/data-tables/tables/nsf25349-tab001-007.pdf">Survey of Earned Doctorates, Table 1-7</a>. Projection (illustrative): domestic doctorates follow our K-12 model, with math scores rising or falling 1.2 NAEP points a year from 2024; open lets temporary-visa doctorates keep growing at each field's 2014 to 2024 average rate (2.0% a year for all science and engineering, 0.9% chips, −0.5% physics, 0.7% biotech); closed holds them at 2024 levels, then cuts them 35% from 2031.</div>
     </div>
     <div>
       <h3 style="color:var(--ox)" id="futT">Both pipelines thin</h3>
+      <p class="futD" id="futD"></p>
       <p class="cap">Doctorates awarded in the US each year: actual 2014 to 2024, projected to 2050</p>
       <div class="ftabs" role="group" aria-label="Field">
-        <button data-k="all" aria-pressed="true">All science &amp; engineering</button><button data-k="chips">Chips</button><button data-k="quantum">Quantum</button><button data-k="bio">Biotech</button>
+        <button data-k="all" aria-pressed="true"><span class="lg">All science &amp; engineering</span><span class="sm">All fields</span></button><button data-k="chips">Chips</button><button data-k="quantum">Quantum</button><button data-k="bio">Biotech</button>
       </div>
       <div class="fread" id="fread"></div>
       <div class="fig" id="proj"></div>
@@ -372,7 +396,7 @@ function series(){const S=SED[fs.k],d0=S.d[10],v0=S.v[10],g=Math.pow(S.v[10]/S.v
  for(let t=2025;t<=2050;t++){const idx=Ccoh(t-11)/Ccoh(2013)*Stop(t-15,fs.m)/S09;out.push({t,dom:d0*idx,fr:fs.f==='open'?v0*Math.pow(g,t-2024):v0*(1-(t>=2031?FUT[fs.f]:0)),act:false})}return out}
 const fmtN=n=>n>=5000?Math.round(n/100)*100:Math.round(n/10)*10;
 function drawProj(){
-  const r=series(),W=proj.clientWidth,H=260,L=48,R=16,T=14,B=28;
+  const r=series(),W=proj.clientWidth,H=innerWidth<=600?200:260,L=48,R=16,T=14,B=28;
   const mx=Math.max(...r.map(d=>d.dom+d.fr))*1.1,step=mx>20000?10000:mx>4000?1000:500,top=Math.ceil(mx/step)*step;
   const x=t=>L+(W-L-R)*(t-2014)/36,y=v=>T+(H-T-B)*(1-v/top);
   const area=(rows,lo,hi,c,op)=>`<polygon points="${rows.map(d=>x(d.t)+','+y(hi(d))).join(' ')} ${rows.slice().reverse().map(d=>x(d.t)+','+y(lo(d))).join(' ')}" fill="${c}" opacity="${op}"/>`;
@@ -392,7 +416,7 @@ function drawProj(){
 const ftabs=[...document.querySelectorAll('.ftabs button')];
 ftabs.forEach(b=>b.addEventListener('click',()=>{fs.k=b.dataset.k;ftabs.forEach(x=>x.setAttribute('aria-pressed',x===b));drawProj()}));
 const cells=[...document.querySelectorAll('.quad .cell')];
-function pickFuture(btn){fs.m=btn.dataset.m;fs.f=btn.dataset.f;cells.forEach(c=>c.setAttribute('aria-pressed',c===btn));document.getElementById('futT').textContent=btn.querySelector('h4').textContent;drawProj()}
+function pickFuture(btn){fs.m=btn.dataset.m;fs.f=btn.dataset.f;cells.forEach(c=>c.setAttribute('aria-pressed',c===btn));document.getElementById('futT').textContent=btn.querySelector('h4').textContent;document.getElementById('futD').textContent=btn.querySelector('.d').textContent;drawProj()}
 cells.forEach(c=>c.addEventListener('click',()=>pickFuture(c)));
 pickFuture(cells[3]);
 const roP=new ResizeObserver(drawProj);roP.observe(proj);
