@@ -1,0 +1,76 @@
+venue,route,destination_country,destination_group,researchers
+ACS Synthetic Biology,US grad degree,China,China,3
+ACS Synthetic Biology,US grad degree,Germany,Germany,1
+ACS Synthetic Biology,US grad degree,Switzerland,Other Europe,1
+ACS Synthetic Biology,US grad degree,Taiwan,Taiwan,2
+ACS Synthetic Biology,US grad degree,UK,United Kingdom,1
+ACS Synthetic Biology,"US work, no US grad degree",China,China,7
+ACS Synthetic Biology,"US work, no US grad degree",Denmark,Other Europe,2
+ACS Synthetic Biology,"US work, no US grad degree",France,Other Europe,1
+ACS Synthetic Biology,"US work, no US grad degree",Germany,Germany,2
+ACS Synthetic Biology,"US work, no US grad degree",Portugal,Other Europe,1
+ACS Synthetic Biology,"US work, no US grad degree",UK,United Kingdom,1
+IEDM,US grad degree,Bangladesh,Other Asia-Pacific,1
+IEDM,US grad degree,China,China,3
+IEDM,US grad degree,Switzerland,Other Europe,1
+IEDM,US grad degree,Taiwan,Taiwan,4
+IEDM,"US work, no US grad degree",Belgium,Other Europe,3
+IEDM,"US work, no US grad degree",China,China,4
+IEDM,"US work, no US grad degree",Germany,Germany,2
+IEDM,"US work, no US grad degree",Japan,Other Asia-Pacific,1
+IEDM,"US work, no US grad degree",Korea,South Korea,3
+IEDM,"US work, no US grad degree",Sweden,Other Europe,1
+IEDM,"US work, no US grad degree",Taiwan,Taiwan,3
+IEDM,"US work, no US grad degree",UK,United Kingdom,1
+ISSCC,US grad degree,China,China,1
+ISSCC,US grad degree,Ireland,Other Europe,1
+ISSCC,US grad degree,Korea,South Korea,2
+ISSCC,US grad degree,Switzerland,Other Europe,2
+ISSCC,US grad degree,Taiwan,Taiwan,3
+ISSCC,"US work, no US grad degree",Canada,Canada,1
+ISSCC,"US work, no US grad degree",China,China,3
+ISSCC,"US work, no US grad degree",Germany,Germany,1
+ISSCC,"US work, no US grad degree",India,Other Asia-Pacific,1
+ISSCC,"US work, no US grad degree",Italy,Other Europe,1
+ISSCC,"US work, no US grad degree",Korea,South Korea,4
+ISSCC,"US work, no US grad degree",Switzerland,Other Europe,1
+ISSCC,"US work, no US grad degree",Taiwan,Taiwan,3
+Molecular Therapy,US grad degree,Brazil,Other,1
+Molecular Therapy,US grad degree,China,China,1
+Molecular Therapy,US grad degree,France,Other Europe,1
+Molecular Therapy,US grad degree,Korea,South Korea,2
+Molecular Therapy,US grad degree,Thailand,Other Asia-Pacific,1
+Molecular Therapy,"US work, no US grad degree",China,China,7
+Molecular Therapy,"US work, no US grad degree",Germany,Germany,2
+Molecular Therapy,"US work, no US grad degree",Italy,Other Europe,1
+Molecular Therapy,"US work, no US grad degree",Japan,Other Asia-Pacific,1
+Molecular Therapy,"US work, no US grad degree",Singapore,Other Asia-Pacific,1
+Molecular Therapy,"US work, no US grad degree",Switzerland,Other Europe,1
+Molecular Therapy,"US work, no US grad degree",UK,United Kingdom,2
+PRX Quantum hardware,US grad degree,France,Other Europe,1
+PRX Quantum hardware,US grad degree,Italy,Other Europe,1
+PRX Quantum hardware,US grad degree,New Zealand,Other Asia-Pacific,1
+PRX Quantum hardware,"US work, no US grad degree",Australia,Other Asia-Pacific,1
+PRX Quantum hardware,"US work, no US grad degree",Austria,Other Europe,1
+PRX Quantum hardware,"US work, no US grad degree",China,China,1
+PRX Quantum hardware,"US work, no US grad degree",Denmark,Other Europe,1
+PRX Quantum hardware,"US work, no US grad degree",Finland,Other Europe,1
+PRX Quantum hardware,"US work, no US grad degree",France,Other Europe,2
+PRX Quantum hardware,"US work, no US grad degree",Germany,Germany,4
+PRX Quantum hardware,"US work, no US grad degree",Netherlands,Other Europe,1
+PRX Quantum hardware,"US work, no US grad degree",Switzerland,Other Europe,1
+QIP,US grad degree,Canada,Canada,1
+QIP,US grad degree,China,China,2
+QIP,US grad degree,Japan,Other Asia-Pacific,1
+QIP,US grad degree,Spain,Other Europe,1
+QIP,US grad degree,Switzerland,Other Europe,1
+QIP,US grad degree,UK,United Kingdom,1
+QIP,"US work, no US grad degree",Austria,Other Europe,1
+QIP,"US work, no US grad degree",Belgium,Other Europe,1
+QIP,"US work, no US grad degree",Canada,Canada,4
+QIP,"US work, no US grad degree",Germany,Germany,1
+QIP,"US work, no US grad degree",Hungary,Other Europe,1
+QIP,"US work, no US grad degree",Israel,Other,1
+QIP,"US work, no US grad degree",Poland,Other Europe,1
+QIP,"US work, no US grad degree",Taiwan,Taiwan,1
+QIP,"US work, no US grad degree",UK,United Kingdom,5

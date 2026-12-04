@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="How well positioned is the United States to develop, attract and retain the research talent behind semiconductors, quantum computing and biotechnology?">
+<meta property="og:title" content="The Future of America's Science and Technology Talent">
+<meta property="og:description" content="Exploratory tracker of research talent in three critical and emerging technology fields.">
+<title>CET Talent Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a public research brief, shown to policymakers and press
+   IDEA a think-tank field report: finding first, figures with their n, limits printed beside the numbers
+   PICTURE dumbbell chart of US vs China share of authors, early cohort to latest, six venues
+   COLOUR #fcfdff ground, #500600 oxblood ink and US marks, #da0001 red for China and alerts, #ab9893 warm grey for quiet marks and rules
+   TYPE Inter Tight (display, figures) + IBM Plex Sans (text)
+   LAYOUT laptop: title and key figures across the top, hero chart full width beneath; phone: title, chart, figures stacked */
+:root{color-scheme:light dark;--bg:light-dark(#fcfdff,#140605);--ink:light-dark(#1d0a08,#f4eceb);--ox:light-dark(#500600,#e9b8b1);--red:light-dark(#da0001,#ff4a3d);--grey:light-dark(#ab9893,#8f7c77);--soft:light-dark(#f4efee,#22100e);--rule:light-dark(#e3dbd9,#3a2522);--mute:light-dark(#6e5a55,#b9a7a2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip;margin:0}
+h1,h2,h3,.num{font-family:"Inter Tight","IBM Plex Sans",sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,4.6vw,52px);font-weight:700;color:var(--ox);max-width:20ch}
+h2{font-size:clamp(26px,3vw,36px);font-weight:600;color:var(--ox);max-width:28ch}
+h3{font-size:20px;font-weight:600}
+p{margin:.6em 0;max-width:68ch}
+a{color:var(--red)}
+.band{padding-block:clamp(32px,4.5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--soft)}
+.draft{background:var(--red);color:#fff;font-size:14px;text-align:center;padding:8px 16px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding-block:12px}
+.links{display:contents}
+nav{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+nav b{font-family:"Inter Tight";color:var(--ox);font-size:17px;margin-right:auto}
+nav b i{font-style:normal;color:var(--red)}
+nav a{color:var(--ink);text-decoration:none;font-size:14px}
+nav a:hover,nav a.on{color:var(--red)}
+html{scroll-behavior:smooth}
+header[id],section[id]{scroll-margin-top:64px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset:2px;border-radius:2px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (max-width:600px){#art{display:none}}
+.lede{font-size:18px;color:var(--mute);margin-top:16px}
+.top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:48px;align-items:center}
+.art{position:relative;aspect-ratio:5/6;max-height:660px;width:100%;align-self:start;margin-top:-12px}
+.art svg{position:absolute;inset:0;width:100%;height:100%}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.kpi{background:var(--bg);padding:16px 18px}
+.kpi .num{font-size:clamp(32px,3.6vw,44px);font-weight:700;color:var(--ox)}
+.kpi .num.hot{color:var(--red)}
+.kpi span{display:block;font-size:14px;color:var(--mute);line-height:1.4;margin-top:6px}
+.chartcard{margin-top:36px;border-top:2px solid var(--ox);padding-top:18px}
+.chartcard h3{color:var(--ox)}
+.chartcard.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:40px;align-items:start}
+.chartcard.split .cap{margin-bottom:12px}
+@media (max-width:1000px){.chartcard.split{display:block}}
+.cap{font-size:14px;color:var(--mute);margin:4px 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin:14px 0 4px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.fig{position:relative}
+.fig svg{display:block;width:100%}
+svg text{font-family:"IBM Plex Sans",sans-serif;font-size:14px;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 9px;border-radius:4px;white-space:nowrap;opacity:0;transition:opacity .12s}
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:32px;row-gap:0;margin-top:28px}
+.field{border-top:4px solid var(--ox);padding-top:16px;display:grid;grid-row:span 7;grid-template-rows:subgrid;row-gap:12px;align-content:start}
+.field h3{margin-bottom:4px}
+.field .stats{display:contents}
+.field .lever{align-self:stretch}
+.field.hot{border-color:var(--red)}
+.tag{font-size:13px;font-weight:600;color:var(--red)}
+.field .tag.calm{color:var(--mute)}
+.stats{display:grid;gap:12px;margin:6px 0}
+.stat{display:grid;gap:2px}
+.sn{font-family:"Inter Tight";font-weight:700;font-size:24px;color:var(--ox);display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;white-space:nowrap}
+.pt{font-size:16px;color:var(--red)}
+.sl{font-size:14px;color:var(--mute);line-height:1.35}
+.stat.cmp{border-top:1px solid var(--rule);padding-top:10px}
+.stat.cmp .sn,.stat.cmp .pt{color:var(--grey)}
+.stat.cmp .sn{font-size:20px}
+.field p{font-size:15px;margin:0}
+.qs{margin:.4em 0;padding-left:1.2em;max-width:64ch}
+.qs li{margin:.25em 0}
+.lever{font-size:14px;background:var(--soft);padding:10px 12px;border-left:3px solid var(--grey)}
+.alt .lever{background:var(--bg)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;margin-top:28px;align-items:start}
+.bars{display:grid;gap:14px;margin-top:14px}
+.brow{display:grid;grid-template-columns:minmax(9em,13em) minmax(0,1fr) 3.4em;gap:10px;align-items:center;font-size:14px}
+.track{position:relative;height:26px;background:var(--soft);border-radius:2px}
+.alt .track{background:var(--bg)}
+.track b{position:absolute;inset:0 auto 0 0;background:var(--ox);border-radius:2px}
+.track b.e{background:var(--grey);height:8px;top:auto;bottom:-10px}
+.brow .v{font-family:"Inter Tight";font-weight:700;font-size:17px;color:var(--ox);white-space:nowrap;text-align:right}
+.brow small{display:block;color:var(--mute);font-size:13px}
+.note{font-size:14px;color:var(--mute);border-left:3px solid var(--red);padding-left:12px;margin-top:18px}
+.compare{border-collapse:collapse;width:100%;font-size:15px;margin-top:20px}
+.compare th,.compare td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+.compare th{font-size:14px;color:var(--mute);font-weight:500}
+.compare td:first-child{font-weight:600;color:var(--ox);white-space:nowrap}
+.scroll{overflow-x:auto}
+.quad{display:grid;grid-template-columns:2.2em minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto;gap:8px;margin-top:16px}
+.quad .cell{background:var(--bg);border:1px solid var(--rule);padding:14px;min-height:118px;font:14px/1.45 "IBM Plex Sans",sans-serif;color:var(--ink);text-align:left;cursor:pointer;transition:border-color .15s,background .15s}
+.quad .cell:hover{border-color:var(--ox)}
+.quad .cell:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.quad .cell[aria-pressed=true]{border:2px solid var(--ox);background:var(--soft);padding:13px}
+.alt .quad .cell[aria-pressed=true]{background:color-mix(in srgb,var(--ox) 8%,var(--bg))}
+.ftabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+.ftabs button{font:500 14px "IBM Plex Sans",sans-serif;padding:8px 12px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:999px;cursor:pointer;min-height:40px}
+.ftabs button[aria-pressed=true]{background:var(--ox);border-color:var(--ox);color:#fff}
+.projnote{margin-top:22px;padding-top:14px;border-top:1px solid var(--rule);font-size:13px;line-height:1.55;color:var(--mute)}.projnote b{color:var(--ox);font-weight:600;margin-right:4px}
+.fread{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0 8px}
+.fread div{font-size:13px;color:var(--mute);line-height:1.3}
+.fread .num{display:block;font-size:26px;font-weight:700;color:var(--ox)}
+.quad .cell h4{margin:0 0 6px;font:600 16px "Inter Tight";color:var(--ox)}
+.quad .cell.risk{border-color:var(--red)}
+.ax{font-size:13px;color:var(--mute);display:flex;align-items:center;justify-content:center;text-align:center}
+.ax.v{writing-mode:vertical-rl;transform:rotate(180deg)}
+.stages{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;margin-top:24px}
+.stage h3{font-size:17px;color:var(--ox);border-bottom:2px solid var(--ox);padding-bottom:8px;margin-bottom:10px}
+.stage ul{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:14px;line-height:1.4}
+.stage li{padding-left:14px;position:relative}
+.stage li a{color:inherit;text-decoration:underline;text-decoration-color:var(--grey);text-underline-offset:2px}.stage li a:hover{color:var(--red);text-decoration-color:var(--red)}
+.stage li::before{content:"";position:absolute;left:0;top:.5em;width:7px;height:7px;border-radius:50%;background:var(--grey)}
+.stage li.ft::before{background:var(--red)}
+.stage li.ft{font-weight:600}
+.mtext{max-width:760px;margin:14px 0 18px}.mtext p{margin:0 0 12px}
+.mtop{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:40px;align-items:stretch}
+.msplit{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:start}.msplit .chartcard{margin-top:6px}
+@media (max-width:1000px){.msplit{display:block}}
+.mcols{columns:2;column-gap:48px;margin-top:16px}.mcols p{margin:0 0 12px;break-inside:avoid-column;max-width:none}.mlist{margin:0;padding-left:20px}.mlist li{margin:0 0 12px;break-inside:avoid-column}.mlist b{color:var(--ox)}
+@media (max-width:800px){.mcols{columns:1}}
+.limits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 40px;margin-top:20px}
+.limits div{font-size:15px;border-top:1px solid var(--rule);padding-top:12px}
+.limits b{color:var(--ox)}
+footer{border-top:1px solid var(--rule);font-size:14px;color:var(--mute)}
+footer .credit{display:inline-block;margin-top:8px}footer a{color:inherit}
+@media(max-width:900px){.fields{row-gap:36px}.top,.two{grid-template-columns:minmax(0,1fr);gap:28px}.art{aspect-ratio:16/9;max-height:300px}.fields{grid-template-columns:minmax(0,1fr)}.stages{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.limits{grid-template-columns:minmax(0,1fr)}.brow{grid-template-columns:minmax(0,1fr) 3.2em}.brow .lab{grid-column:1/-1}.stages{grid-template-columns:minmax(0,1fr)}.compare{font-size:14px}.compare td:first-child{white-space:normal}nav .links{display:none}}
+</style>
+</head>
+<body>
+
+
+<div class="draft">Draft for review. Figures are preliminary and the page is not yet for circulation.</div>
+
+<nav><div class="wrap"><b>CET Talent <i>Tracker</i></b><span class="links"><a href="#findings">Findings</a><a href="#fields">Fields</a><a href="#moves">Who left</a><a href="#pipeline">Domestic pipeline</a><a href="#policy">Policy</a><a href="#method">Methodology</a></span></div></nav>
+
+<header class="band" id="findings"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>The Future of America's Science and Technology Talent</h1>
+      <p class="lede">How well positioned is the United States to develop, attract, and retain the talent necessary to advance critical and emerging technologies?</p>
+      <p>This project explores the changing landscape of research talent across three fields of national security and economic importance: semiconductors, quantum computing, and biotechnology.</p>
+      <p>Building on the work of <a href="https://macropolo.org/digital-projects/the-global-ai-talent-tracker/">MacroPolo's Global AI Talent Tracker</a>, now housed at <a href="https://carnegieendowment.org/china/features/whos-ahead-in-the-global-ai-talent-race">Carnegie China</a>, and the <a href="https://hai.stanford.edu/policy/2026-us-talent-report-benchmarking-americas-stem-pipeline-amid-the-great-talent-competition"><i>2026 US Talent Report</i></a>, this project seeks to understand how broader trends in science, technology, engineering and math (STEM) talent manifest within individual technology fields.</p>
+      <p>We explore three primary questions:</p>
+      <ul class="qs"><li>How has the geographic distribution of research talent changed since 2020?</li><li>Where are researchers going when they leave the United States?</li><li>To what extent can our domestic education pipeline meet our future talent needs?</li></ul>
+      <p>Ultimately, this work aims to inform the discussion around which domestic policies might strengthen America's capacity to both produce and retain scientific and technological talent.</p>
+    </div>
+    <div class="art" id="art" aria-hidden="true"></div>
+  </div>
+
+  <div class="chartcard split">
+   <div class="cctext">
+    <h3>The US share fell at five venues and held at one; China's rose at five</h3>
+    <p>Across the six research venues sampled, the proportion of US-based authors has declined or remained relatively unchanged since 2020. However, where research activity is becoming more concentrated varies considerably by field.</p>
+    <p>While much of the national conversation around technological competitiveness centers on the United States and China, our findings suggest that this framing may be more relevant to some technology fields than others.</p>
+    <p class="cap">Visualized here: share of sampled authors working in each country, early cohort (2020 or nearest) to latest (2026, or 2027 for ISSCC). n&nbsp;=&nbsp;coded authors, early&nbsp;→&nbsp;latest cohort.</p>
+    <div class="legend"><span><i style="background:var(--ox)"></i>United States</span><span><i style="background:var(--red)"></i>China</span><span><i style="border:2px solid var(--grey);background:transparent"></i>early cohort</span><span><i style="background:var(--grey)"></i>latest cohort</span></div>
+   </div>
+    <div class="fig" id="hero"><div class="tip" id="tip"></div></div>
+  </div>
+</div></header>
+
+<section class="band alt" id="fields"><div class="wrap">
+  <h2>Talent trends vary considerably by technology field</h2>
+  <p>The <a href="https://hai.stanford.edu/policy/2026-us-talent-report-benchmarking-americas-stem-pipeline-amid-the-great-talent-competition"><i>2026 US Talent Report</i></a> provides a national picture of the challenges facing America's domestic and international STEM talent pipelines. Our analysis seeks to understand how these broader trends manifest within individual fields of critical and emerging technology.</p>
+  <div class="fields">
+    <article class="field hot">
+      <span class="tag">Most exposed</span>
+      <h3>Semiconductors</h3>
+      <div class="stats"><div class="stat"><div class="sn">27%→17%<span class="pt">−10 pts</span></div><div class="sl">US share of chip-design authors, ISSCC</div></div><div class="stat"><div class="sn">29%→13%<span class="pt">−16 pts</span></div><div class="sl">US share of chip-device authors, IEDM</div></div><div class="stat cmp"><div class="sn">10%→36%<span class="pt">+26 pts</span></div><div class="sl">For comparison: China share, ISSCC</div></div></div>
+      <p>At the International Solid-State Circuits Conference (ISSCC) and the International Electron Devices Meeting (IEDM), the US share roughly halved while China's tripled.</p>
+      <div class="lever"><b>Summary:</b> Across both semiconductor research venues sampled, we see a substantial decline in the proportion of US-based authors alongside considerable growth in the proportion of China-based authors. Of the three technology fields examined, semiconductors show the clearest shift in the distribution of research authorship from the US toward China.</div>
+    </article>
+    <article class="field">
+      <span class="tag calm">Less reliant but still exposed</span>
+      <h3>Biotechnology</h3>
+      <div class="stats"><div class="stat"><div class="sn">26%→18%<span class="pt">−8 pts</span></div><div class="sl">US share, ACS Synthetic Biology</div></div><div class="stat"><div class="sn">36%→28%<span class="pt">−8 pts</span></div><div class="sl">US share, Molecular Therapy</div></div><div class="stat cmp"><div class="sn">30%→45%<span class="pt">+15 pts</span></div><div class="sl">For comparison: China share, ACS Synthetic Biology</div></div></div>
+      <p>In synthetic biology and gene and cell therapy, China's share of authors is growing fast. The risk is being outpaced, not depending on foreign-trained staff: only about a quarter of US biology PhDs are international.</p>
+      <div class="lever"><b>Summary:</b> Across both synthetic biology and gene and cell therapy, the US share of authorship has declined by approximately eight percentage points. Biotechnology is also interesting in that the US biology PhD pipeline is less reliant on international students than many other STEM disciplines. This raises questions about the relative importance of domestic talent development in maintaining US research capacity.</div>
+    </article>
+    <article class="field">
+      <span class="tag calm">Shifting toward Europe</span>
+      <h3>Quantum</h3>
+      <div class="stats"><div class="stat"><div class="sn">46%→26%<span class="pt">−20 pts</span></div><div class="sl">US share, PRX Quantum hardware papers</div></div><div class="stat"><div class="sn">51%→50%<span class="pt">−1 pt</span></div><div class="sl">US share, QIP theory conference</div></div><div class="stat cmp"><div class="sn">31%→59%<span class="pt">+28 pts</span></div><div class="sl">For comparison: Europe share, PRX Quantum hardware papers</div></div></div>
+      <p>Quantum theory at the Quantum Information Processing conference (QIP) held steady. Experimental hardware papers in the American Physical Society journal <i>PRX Quantum</i> moved from the US toward Germany, Finland and France, not toward China.</p>
+      <div class="lever"><b>Summary:</b> The trends within quantum research are notably different. While US representation in quantum theory has remained relatively stable, its share of experimental quantum hardware research has declined considerably. Unlike in semiconductors, however, the most significant growth in hardware research representation has occurred in Europe rather than China.</div>
+    </article>
+  </div>
+</div></section>
+
+<section class="band" id="moves"><div class="wrap">
+  <h2>Where does talent go when it leaves the United States?</h2>
+  <div class="mcols">
+  <p>Of the roughly 2,300 researchers in our early cohort, we identified <b>133</b> who subsequently moved from the United States to another country.</p>
+  <p>While China was the largest single destination, it accounted for less than a quarter of the verified departures. Researchers relocated to a wide range of countries across Asia, Europe, and North America.</p>
+  <p>This is an important distinction. If we understand talent loss primarily through the lens of US–China competition, we may overlook the broader conditions that make the United States a more or less attractive place to pursue a research career.</p>
+  <p>Rather than focusing exclusively on where talent is going, we should also be asking what conditions would make that talent want to stay.</p>
+  </div>
+  <div class="chartcard">
+    <h3>Where 2020 authors went after leaving the US</h3>
+    <p class="cap">Verified moves out of the US among 2020 authors, by whether the person earned a US graduate degree. Band width is the number of people, n = 133.</p>
+    <div class="fig" id="sankey"><div class="tip" id="tip2"></div></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="pipeline"><div class="wrap">
+  <h2>Can we meet our future talent needs domestically?</h2>
+  <div class="two" style="margin-top:16px">
+    <p>If national math scores keep their decade-long slide, fewer students reach the top tier that feeds science PhDs. Our illustrative projection, scaling today's roughly 27,000 US-citizen and permanent-resident science and engineering PhDs by cohort size and by the share of 8th graders scoring in the historic top tenth on the National Assessment of Educational Progress (NAEP), gives a middle case of about <b>19% fewer</b> domestic PhDs by 2040.</p>
+    <p>If the top tail holds even as averages fall, the number stays roughly flat. That link between average scores and the top tail is the assumption that matters most, and it is not yet estimated.</p>
+  </div>
+  <div class="two">
+    <div>
+      <h3 style="color:var(--ox)">Four futures for the talent system</h3>
+      <p class="cap">Two uncertainties set the frame: whether US math achievement recovers, and whether the country stays open to international talent. Select a future to see its projection.</p>
+      <div class="quad" role="group" aria-label="Choose a future">
+        <div></div><div class="ax">Open to international talent</div><div class="ax">Closed to international talent</div>
+        <div class="ax v">Math scores improve</div>
+        <button class="cell" data-m="up" data-f="open"><h4>Both pipelines strong</h4>A growing domestic top tier and continued global inflows reinforce each other.</button>
+        <button class="cell" data-m="up" data-f="closed"><h4>Homegrown recovery</h4>Domestic gains partly offset lost inflows, but take 15 years or more to reach the PhD pipeline.</button>
+        <div class="ax v">Math scores keep declining</div>
+        <button class="cell" data-m="down" data-f="open"><h4>Imported strength</h4>Immigration fills a shrinking domestic top tier, leaving the system exposed to visa policy and rival countries' pull.</button>
+        <button class="cell risk" data-m="down" data-f="closed"><h4>Both pipelines thin</h4>Falling domestic supply and restricted inflows compound.</button>
+      </div>
+      <div class="projnote"><b>How the projection works.</b>Actual counts: National Science Foundation, <a href="https://ncses.nsf.gov/pubs/nsf25349/assets/data-tables/tables/nsf25349-tab001-007.pdf">Survey of Earned Doctorates, Table 1-7</a>. Projection (illustrative): domestic doctorates follow our K-12 model, with math scores rising or falling 1.2 NAEP points a year from 2024; open lets temporary-visa doctorates keep growing at each field's 2014 to 2024 average rate (2.0% a year for all science and engineering, 0.9% chips, −0.5% physics, 0.7% biotech); closed holds them at 2024 levels, then cuts them 35% from 2031.</div>
+    </div>
+    <div>
+      <h3 style="color:var(--ox)" id="futT">Both pipelines thin</h3>
+      <p class="cap">Doctorates awarded in the US each year: actual 2014 to 2024, projected to 2050</p>
+      <div class="ftabs" role="group" aria-label="Field">
+        <button data-k="all" aria-pressed="true">All science &amp; engineering</button><button data-k="chips">Chips</button><button data-k="quantum">Quantum</button><button data-k="bio">Biotech</button>
+      </div>
+      <div class="fread" id="fread"></div>
+      <div class="fig" id="proj"></div>
+      <div class="legend"><span><i style="background:var(--ox)"></i>US citizens and permanent residents</span><span><i style="background:var(--grey)"></i>Temporary visa holders</span></div>
+      <p class="cap" id="fieldNote"></p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="policy"><div class="wrap">
+  <h2>Proposals along the pipeline, and the five that fast-track top talent</h2>
+  <p>We scanned current federal and state proposals along the pipeline. Highlighted items identify talented students early and speed them toward research careers, the focus of our simulator.</p>
+  <p class="cap">Items link to the bill, rule or main analysis behind them.</p>
+  <div class="stages">
+    <div class="stage"><h3>K-12</h3><ul><li class="ft"><a href="https://www.legis.iowa.gov/docs/publications/LGE/91/attachments/SF2220.html">Universal gifted screening and automatic advanced-math enrollment</a></li><li class="ft"><a href="https://www.thefai.org/posts/winning-the-talent-race-a-national-strategy-for-identifying-and-developing-america-s-future">National K-12 advanced talent strategy (revived young-scholar programs)</a></li><li><a href="https://www.edweek.org/teaching-learning/which-states-are-overhauling-math-education-see-our-tracker/2026/07">State math achievement laws</a></li><li><a href="https://www.k12dive.com/news/most-states-still-dont-tie-ai-literacy-and-computer-science-together/807525/">Computer science and AI graduation requirements</a></li><li><a href="https://www.brookings.edu/articles/the-stem-teacher-workforce-in-high-need-settings-evidence-on-trends-challenges-and-the-role-of-the-noyce-program">STEM teacher pay and Noyce scholarships</a></li></ul></div>
+    <div class="stage"><h3>Undergraduate</h3><ul><li class="ft"><a href="https://ccrc.tc.columbia.edu/wp-content/uploads/2026/07/dual-enrollment-policy-brief.pdf">Dual enrollment</a></li><li><a href="https://www.rand.org/pubs/research_reports/RRA4772-1.html">Reduced-credit and three-year bachelor's degrees</a></li><li><a href="https://www.brookings.edu/articles/what-are-community-college-bachelors-degrees-and-how-much-do-their-graduates-earn">Community college bachelor's degrees</a></li><li><a href="https://www.ed.gov/about/news/press-release/us-department-of-education-issues-final-rule-create-new-workforce-pell-grant-program">Workforce Pell grants</a></li></ul></div>
+    <div class="stage"><h3>Workforce</h3><ul><li><a href="https://www.npr.org/2026/03/08/nx-s1-5719246/trump-set-a-target-of-1-million-apprenticeships-heres-how-thats-going">One million apprentices goal</a></li></ul></div>
+    <div class="stage"><h3>Graduate and PhD</h3><ul><li class="ft">Accelerated bachelor's-to-PhD (<a href="https://www.young.senate.gov/newsroom/press-releases/young-introduces-bill-to-increase-american-scientists-and-engineers/">PHD Talent Act</a>; <a href="https://www.energy.gov/articles/energy-department-launches-genesis-mission-graduate-fellowship-advance-american-scientific">Department of Energy (DOE) Genesis Mission fellowship</a>)</li><li class="ft"><a href="https://www.aip.org/fyi/nsf-graduate-research-fellowships-expected-to-fall-next-year">National Science Foundation (NSF) graduate fellowships, now being cut</a></li></ul></div>
+    <div class="stage"><h3>Immigration</h3><ul><li><a href="https://budgetmodel.wharton.upenn.edu/p/2026-08-03-effects-of-the-new-100000-fee-and-wage-weighted-lottery-on-the-h-1b-visa/">H-1B visa $100,000 fee and wage-weighted lottery</a></li><li><a href="https://natlawreview.com/article/dhs-proposes-new-opt-fees-what-it-means-f-1-students-schools-employers">Optional Practical Training (OPT) fee rule</a></li><li>End of duration-of-status admission</li><li><a href="https://www.nafsa.org/issue-brief-keep-stem-talent-act-2025">Keep STEM Talent Act</a>; <a href="https://www.fragomen.com/insights/united-states-trump-administration-launches-gold-card-program-allowing-foreign-nationals-to-obtain-permanent-residence-through-payments-of-dollar1-million-or-more.html">Gold Card</a></li></ul></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="method"><div class="wrap">
+  <h2>Methodology and Limitations</h2>
+  <div class="mcols">
+    <p>This project was inspired by <a href="https://macropolo.org/digital-projects/the-global-ai-talent-tracker/">MacroPolo's Global AI Talent Tracker</a>. Where possible, I sought to replicate its methodology across three additional fields of critical and emerging technology.</p>
+    <p>The core methodology consists of sampling authors from leading research conferences and journals, coding the country in which each author obtained their undergraduate and graduate degrees, and identifying their country of employment based on institutional affiliation or, in the case of companies, the location of their headquarters. Where information could not be obtained, unknowns were excluded from the corresponding calculations.</p>
+    <p>There are, however, several limitations to this approach:</p>
+    <ul class="mlist">
+      <li><b>Selection and representativeness of publication venues.</b> To my knowledge, none of the three selected fields have a direct equivalent to NeurIPS (the Conference on Neural Information Processing Systems) in terms of its relative prestige and standing within the field. I have instead sampled across two publication venues per field. I would like to validate these selections with field experts to better understand the extent to which they are representative of frontier research in their respective fields.</li>
+      <li><b>Availability of biographical data.</b> Obtaining complete educational and professional histories was particularly difficult for authors without English-language CVs or professional profiles. This may introduce a bias toward US representation in the analysis. The stay-rate analysis was particularly susceptible to these gaps in the data and would benefit from more targeted manual review of individual researchers.</li>
+      <li><b>Comparability across time.</b> Not all publication venues had equally accessible records dating back to 2020. In these instances, I used the closest available publication records. As a result, the periods of comparison are not perfectly aligned across venues.</li>
+      <li><b>Publication at leading research venues as a proxy for frontier talent.</b> This project is not intended to measure the overall supply of STEM talent, but rather the geographic distribution of talent at the frontier of each selected technology field. The underlying premise is that researchers publishing at the most selective venues are reasonably representative of the subset of talent most likely to contribute to significant scientific and technological breakthroughs. While changes in US representation at these venues may indicate a declining relative concentration of frontier talent, other factors, such as shifts in publication practices, research funding, and institutional incentives, may also contribute to the observed trends.</li>
+    </ul>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">CET Talent Tracker. An exploratory comparison using existing evidence. Sources: conference programs and journal records, OpenAlex, ORCID, National Science Foundation Survey of Earned Doctorates, Hoover-HAI <i>2026 US Talent Report</i>, National Assessment of Educational Progress (NAEP).<br><span class="credit">Research, analysis and site built with <a href="https://claude.ai">Claude</a>, an AI model by Anthropic. Data and code: <a href="https://github.com/alexiscathcabrera-create/cet-talent-tracker">GitHub</a>.</span></div></footer>
+
+<script>
+{
+const G=[
+ ["Chip design & devices",[["ISSCC","Circuit design",26.8,16.7,9.9,36.0,284,300],["IEDM","Devices",29.0,13.4,8.7,28.1,286,299]]],
+ ["Biotechnology",[["ACS Synthetic Biology","Synthetic biology",26.2,18.2,29.9,45.1,298,297],["Molecular Therapy","Gene & cell therapy",36.0,28.0,27.4,32.1,292,296]]],
+ ["Quantum",[["PRX Quantum hardware","Hardware",45.9,25.7,8.1,4.8,296,292],["QIP","Theory",50.7,50.0,1.0,4.1,292,222]]]];
+const hero=document.getElementById('hero'),tip=document.getElementById('tip');
+function drawHero(){
+  const W=hero.clientWidth,narrow=W<620,L=narrow?10:210,R=24,rowH=narrow?84:66,gH=narrow?34:40,T=34;
+  const H=T+G.length*gH+6*rowH+10;
+  const x=v=>L+(W-L-R)*v/55;
+  let s=`<svg width="${W}" height="${H}" role="img" aria-label="US and China author shares by venue, grouped by field">`;
+  [0,10,20,30,40,50].forEach(t=>{s+=`<line x1="${x(t)}" x2="${x(t)}" y1="${T-8}" y2="${H-6}" stroke="var(--rule)"/><text x="${x(t)}" y="${T-14}" text-anchor="middle" fill="var(--mute)" style="font-size:13px">${t}%</text>`});
+  let y0=T;
+  G.forEach(([g,rows])=>{
+    s+=`<line x1="0" x2="${W}" y1="${y0+4}" y2="${y0+4}" stroke="var(--ox)" stroke-width="1.5"/><text x="0" y="${y0+26}" fill="var(--ox)" style="font-family:'Inter Tight';font-weight:700;font-size:16px">${g}</text>`;
+    y0+=gH;
+    rows.forEach(d=>{
+      const yc=y0+(narrow?44:rowH/2);
+      const nn=`n = ${d[6]} → ${d[7]}`;
+      s+= narrow?`<text x="${L}" y="${yc-26}" style="font-weight:600">${d[0]} <tspan fill="var(--mute)" style="font-weight:400">${d[1]}</tspan> <tspan fill="var(--grey)" style="font-weight:400;font-size:12px">${nn}</tspan></text>`
+        :`<text x="${L-14}" y="${yc-9}" text-anchor="end" style="font-weight:600">${d[0]}</text><text x="${L-14}" y="${yc+9}" text-anchor="end" fill="var(--mute)" style="font-size:13px">${d[1]}</text><text x="${L-14}" y="${yc+25}" text-anchor="end" fill="var(--grey)" style="font-size:12px">${nn}</text>`;
+      [[d[2],d[3],'--ox','US',-7],[d[4],d[5],'--red','China',7]].forEach(([a,b,c,n,o])=>{
+        const y=yc+o;
+        s+=`<line x1="${x(a)}" x2="${x(b)}" y1="${y}" y2="${y}" stroke="var(${c})" stroke-width="3" opacity=".55"/>`;
+        s+=`<circle cx="${x(a)}" cy="${y}" r="6" fill="var(--bg)" stroke="var(${c})" stroke-width="2.5" data-t="${d[0]}, ${n}: ${a}% early"/>`;
+        s+=`<circle cx="${x(b)}" cy="${y}" r="7" fill="var(${c})" data-t="${d[0]}, ${n}: ${b}% latest"/>`;
+      });
+      y0+=rowH;
+    });
+  });
+  hero.innerHTML=s+'</svg>';hero.appendChild(tip);
+  hero.querySelectorAll('circle').forEach(c=>{c.addEventListener('pointerenter',()=>{tip.textContent=c.dataset.t;const r=c.getBBox();tip.style.left=Math.min(r.x,W-200)+'px';tip.style.top=(r.y-34)+'px';tip.style.opacity=1});c.addEventListener('pointerleave',()=>tip.style.opacity=0)});
+}
+const roH=new ResizeObserver(drawHero);roH.observe(hero);
+
+
+const SRC=[["Earned a US graduate degree",42,"Earned a US","graduate degree"],["Worked in the US, degree elsewhere",91,"Worked in the US,","degree elsewhere"]];
+const DST=["China","Taiwan","South Korea","Other Asia-Pacific","Germany","United Kingdom","Other Europe","Canada","Other"];
+const DSTS=["China","Taiwan","S. Korea","Asia-Pacific","Germany","UK","Europe, other","Canada","Other"];
+const F=[[0,0,10],[0,1,9],[0,2,4],[0,3,4],[0,4,1],[0,5,2],[0,6,10],[0,7,1],[0,8,1],[1,0,22],[1,1,7],[1,2,7],[1,3,5],[1,4,12],[1,5,9],[1,6,23],[1,7,5],[1,8,1]];
+const sk=document.getElementById('sankey'),tip2=document.getElementById('tip2');
+function drawSankey(){
+  const W=sk.clientWidth,narrow=W<640,L=narrow?128:190,R=narrow?118:170,nw=12,H=narrow?420:440,gapR=8,gapL=24;
+  const tot=133,k=(H-gapR*(DST.length-1))/tot;
+  const dIn=DST.map((_,j)=>F.filter(f=>f[1]===j).reduce((s,f)=>s+f[2],0));
+  let y=0;const rY=dIn.map(v=>{const o=y;y+=v*k+gapR;return o});
+  const lH=SRC.map(s=>s[1]*k),lTot=lH[0]+lH[1]+gapL,lOff=(H-lTot)/2;
+  const lY=[lOff,lOff+lH[0]+gapL];
+  const xl=L,xr=W-R-nw;
+  const lCur=[...lY],rCur=[...rY];
+  let s=`<svg width="${W}" height="${H+8}" role="img" aria-label="Sankey chart of moves out of the US by destination">`;
+  F.forEach(([i,j,v])=>{
+    const h=v*k,y0=lCur[i],y1=rCur[j];lCur[i]+=h;rCur[j]+=h;
+    const x0=xl+nw,x1=xr,mx=(x0+x1)/2;
+    const col=j===0?'var(--red)':(i===0?'var(--ox)':'var(--grey)');
+    s+=`<path d="M${x0},${y0}C${mx},${y0} ${mx},${y1} ${x1},${y1}L${x1},${y1+h}C${mx},${y1+h} ${mx},${y0+h} ${x0},${y0+h}Z" fill="${col}" opacity="${j===0?.75:.42}" data-t="${SRC[i][0]} to ${DST[j]}: ${v}"/>`;
+  });
+  SRC.forEach((d,i)=>{
+    s+=`<rect x="${xl}" y="${lY[i]}" width="${nw}" height="${lH[i]}" fill="${i===0?'var(--ox)':'var(--grey)'}"/>`;
+    const l1=d[2],l2=d[3];
+    const cy=lY[i]+lH[i]/2;
+    s+=`<text x="${xl-10}" y="${cy-14}" text-anchor="end" style="font-weight:600">${l1}</text>`;
+    if(l2)s+=`<text x="${xl-10}" y="${cy+4}" text-anchor="end" style="font-weight:600">${l2}</text>`;
+    s+=`<text x="${xl-10}" y="${cy+24}" text-anchor="end" fill="var(--mute)" style="font-size:13px">${d[1]} people</text>`;
+  });
+  DST.forEach((d,j)=>{
+    const h=dIn[j]*k,cy=rY[j]+h/2,cn=j===0;
+    s+=`<rect x="${xr}" y="${rY[j]}" width="${nw}" height="${h}" fill="${cn?'var(--red)':'var(--ox)'}"/>`;
+    s+=`<text x="${xr+nw+8}" y="${cy+5}" style="${cn?'font-weight:700;fill:var(--red)':''}${narrow?';font-size:13px':''}">${narrow?DSTS[j]:d} <tspan style="font-weight:700">${dIn[j]}</tspan></text>`;
+  });
+  sk.innerHTML=s+'</svg>';sk.appendChild(tip2);
+  sk.querySelectorAll('path').forEach(pth=>{pth.addEventListener('pointermove',e=>{const r=sk.getBoundingClientRect();tip2.textContent=pth.dataset.t;tip2.style.left=Math.min(e.clientX-r.left+10,W-230)+'px';tip2.style.top=(e.clientY-r.top-34)+'px';tip2.style.opacity=1});pth.addEventListener('pointerleave',()=>tip2.style.opacity=0)});
+}
+const roS=new ResizeObserver(drawSankey);roS.observe(sk);
+
+const proj=document.getElementById('proj');
+const naep={2009:283,2011:284,2013:285,2015:282,2017:283,2019:282,2022:274,2024:272},nk=Object.keys(naep).map(Number);
+const mScore=(y,dir)=>{if(y>=2024)return dir==='up'?Math.min(292,272+1.2*(y-2024)):272-1.2*(y-2024);for(let i=0;i<nk.length-1;i++){const a=nk[i],b=nk[i+1];if(y>=a&&y<=b)return naep[a]+(naep[b]-naep[a])*(y-a)/(b-a)}return 283};
+const Ccoh=y=>y<=2025?3.47+(3.90-3.47)*(y-2013)/12:y<=2041?3.90-0.50*(y-2025)/16:3.40;
+const erf=x=>{const t=1/(1+0.3275911*Math.abs(x));const p=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x);return x>=0?p:-p};
+const Phi=z=>0.5*(1+erf(z/Math.SQRT2)),SDn=37,CUT=283+1.2816*SDn;
+const Stop=(y,dir)=>1-Phi((CUT-(283+0.5*(mScore(y,dir)-283)))/SDn),S09=Stop(2009,'down');
+const FUT={open:0,closed:0.35};
+const YRS=[2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024];
+const SED={
+ all:{d:[23943,24571,25112,25546,25436,25673,24919,23608,26352,26604,27204],v:[13743,14027,14325,14134,15204,15777,15997,15333,17081,16765,16738],note:'All science and engineering fields.'},
+ chips:{d:[1087,1147,1145,1181,1132,1138,1092,1132,1306,1300,1331],v:[1969,1980,1952,1967,2151,2008,2163,2180,2390,2336,2160],note:'Chips: electrical and computer engineering plus materials and mining engineering, the closest survey fields to chip design and devices.'},
+ quantum:{d:[932,1015,1049,992,1045,1062,1021,875,993,937,964],v:[798,795,849,816,868,878,844,755,813,825,759],note:'Quantum: all of physics. The survey has no quantum field, so this is a broad stand-in.'},
+ bio:{d:[2023,1952,2008,2047,2078,2120,1941,2068,2363,2441,2439],v:[921,938,851,883,899,840,842,828,901,928,991],note:'Biotech: biochemistry and biophysics, molecular biology, genetics and genomics, and bioengineering and biomedical engineering.'}};
+const fs={m:'down',f:'closed',k:'all'};
+function series(){const S=SED[fs.k],d0=S.d[10],v0=S.v[10],g=Math.pow(S.v[10]/S.v[0],1/10),out=YRS.map((t,i)=>({t,dom:S.d[i],fr:S.v[i],act:true}));
+ for(let t=2025;t<=2050;t++){const idx=Ccoh(t-11)/Ccoh(2013)*Stop(t-15,fs.m)/S09;out.push({t,dom:d0*idx,fr:fs.f==='open'?v0*Math.pow(g,t-2024):v0*(1-(t>=2031?FUT[fs.f]:0)),act:false})}return out}
+const fmtN=n=>n>=5000?Math.round(n/100)*100:Math.round(n/10)*10;
+function drawProj(){
+  const r=series(),W=proj.clientWidth,H=260,L=48,R=16,T=14,B=28;
+  const mx=Math.max(...r.map(d=>d.dom+d.fr))*1.1,step=mx>20000?10000:mx>4000?1000:500,top=Math.ceil(mx/step)*step;
+  const x=t=>L+(W-L-R)*(t-2014)/36,y=v=>T+(H-T-B)*(1-v/top);
+  const area=(rows,lo,hi,c,op)=>`<polygon points="${rows.map(d=>x(d.t)+','+y(hi(d))).join(' ')} ${rows.slice().reverse().map(d=>x(d.t)+','+y(lo(d))).join(' ')}" fill="${c}" opacity="${op}"/>`;
+  let s=`<svg width="${W}" height="${H}">`;
+  for(let v=0;v<=top;v+=step)s+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end" fill="var(--mute)" style="font-size:13px">${v>=1000?v/1000+'k':v}</text>`;
+  [2014,2024,2040,2050].forEach(v=>s+=`<text x="${x(v)}" y="${H-6}" text-anchor="middle" fill="var(--mute)" style="font-size:13px">${v}</text>`);
+  const A=r.filter(d=>d.t<=2024),P=r.filter(d=>d.t>=2024);
+  s+=area(A,d=>0,d=>d.dom,'var(--ox)',1)+area(A,d=>d.dom,d=>d.dom+d.fr,'var(--grey)',1);
+  s+=area(P,d=>0,d=>d.dom,'var(--ox)',.55)+area(P,d=>d.dom,d=>d.dom+d.fr,'var(--grey)',.55);
+  s+=`<line x1="${x(2024)}" x2="${x(2024)}" y1="${T}" y2="${H-B}" stroke="var(--ink)" stroke-width="1.5"/><text x="${x(2024)-6}" y="${T+12}" text-anchor="end" style="font-size:13px;font-weight:600">Actual</text><text x="${x(2024)+6}" y="${T+12}" style="font-size:13px;font-weight:600">Projected</text>`;
+  const b=r[10].dom+r[10].fr;s+=`<line x1="${x(2024)}" x2="${W-R}" y1="${y(b)}" y2="${y(b)}" stroke="var(--red)" stroke-dasharray="5 4" stroke-width="1.5"/>`;
+  proj.innerHTML=s+'</svg>';
+  const tot=d=>d.dom+d.fr,a=r[10],c=r.find(d=>d.t===2040),e=r[r.length-1],pc=v=>{const p=Math.round((v/tot(a)-1)*100);return (p>=0?'+':'−')+Math.abs(p)+'%'};
+  document.getElementById('fread').innerHTML=`<div><span class="num">${fmtN(tot(a)).toLocaleString('en-US')}</span>doctorates in 2024 (actual)</div><div><span class="num">${pc(tot(c))}</span>by 2040</div><div><span class="num">${pc(tot(e))}</span>by 2050</div>`;
+  document.getElementById('fieldNote').textContent=SED[fs.k].note;
+}
+const ftabs=[...document.querySelectorAll('.ftabs button')];
+ftabs.forEach(b=>b.addEventListener('click',()=>{fs.k=b.dataset.k;ftabs.forEach(x=>x.setAttribute('aria-pressed',x===b));drawProj()}));
+const cells=[...document.querySelectorAll('.quad .cell')];
+function pickFuture(btn){fs.m=btn.dataset.m;fs.f=btn.dataset.f;cells.forEach(c=>c.setAttribute('aria-pressed',c===btn));document.getElementById('futT').textContent=btn.querySelector('h4').textContent;drawProj()}
+cells.forEach(c=>c.addEventListener('click',()=>pickFuture(c)));
+pickFuture(cells[3]);
+const roP=new ResizeObserver(drawProj);roP.observe(proj);
+(()=>{const el=document.getElementById('art');if(el)new ResizeObserver(()=>drawArt(el,true)).observe(el)})();
+
+
+function drawArt(el,mirror){
+  const W=el.clientWidth,H=el.clientHeight;if(!W||!H)return;
+  const P=[[150,182],[287,342],[146,519],[464,515],[704,673],[265,681],[136,842],[545,837],[222,1007],[495,1005],[788,1001],[170,1181],[456,1179],[660,1181],[961,1179]];
+  const E=[[0,1],[0,5],[1,2],[2,3],[2,4],[2,6],[3,4],[3,8],[3,10],[4,7],[4,12],[5,7],[5,9],[5,6],[6,8],[6,11],[7,8],[7,10],[8,12],[9,11],[9,12],[9,13],[10,13],[10,14],[13,14]];
+  const off=[52,-64],rot=!mirror,VW=rot?1100:920,VH=rot?920:1170,sw=rot?7:5,rr=rot?17:13;
+  const pt=(x,y)=>rot?[y-100,x-110]:[1030-x,y-36];
+  const net=(dx,dy,c)=>E.map(([i,j])=>{const a=pt(P[i][0]+dx,P[i][1]+dy),b=pt(P[j][0]+dx,P[j][1]+dy);return `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${c}" stroke-width="${sw}"/>`}).join('')+P.map(q=>{const a=pt(q[0]+dx,q[1]+dy);return `<circle cx="${a[0]}" cy="${a[1]}" r="${rr}" fill="${c}"/>`}).join('');
+  const align=W<600?'xMidYMid':'xMaxYMin';
+  el.innerHTML=`<svg viewBox="0 0 ${VW} ${VH}" preserveAspectRatio="${align} meet">${net(0,0,'var(--ox)')}${net(off[0],off[1],'var(--red)')}</svg>`;
+}
+
+}
+
+(()=>{const links=[...document.querySelectorAll('nav .links a')];const map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.remove('on'));const a=map.get(e.target.id);if(a)a.classList.add('on')}})},{rootMargin:'-45% 0px -50% 0px'});
+map.forEach((a,id)=>{const el=document.getElementById(id);if(el)io.observe(el)})})();
+</script>
+
+</body>
+</html>
