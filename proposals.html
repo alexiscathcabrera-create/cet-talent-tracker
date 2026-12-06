@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Appendix to the CET Talent Tracker: current federal and state proposals along the science and technology talent pipeline.">
+<title>Policy Proposals Appendix</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a public research brief, shown to policymakers and press
+   IDEA a think-tank field report: finding first, figures with their n, limits printed beside the numbers
+   PICTURE dumbbell chart of US vs China share of authors, early cohort to latest, six venues
+   COLOUR #fcfdff ground, #500600 oxblood ink and US marks, #da0001 red for China and alerts, #ab9893 warm grey for quiet marks and rules
+   TYPE Inter Tight (display, figures) + IBM Plex Sans (text)
+   LAYOUT laptop: title and key figures across the top, hero chart full width beneath; phone: title, chart, figures stacked */
+:root{color-scheme:light only;--bg:light-dark(#fcfdff,#140605);--ink:light-dark(#1d0a08,#f4eceb);--ox:light-dark(#500600,#e9b8b1);--red:light-dark(#da0001,#ff4a3d);--grey:light-dark(#ab9893,#8f7c77);--soft:light-dark(#f4efee,#22100e);--rule:light-dark(#e3dbd9,#3a2522);--mute:light-dark(#6e5a55,#b9a7a2)}
+
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip;margin:0}
+h1,h2,h3,.num{font-family:"Inter Tight","IBM Plex Sans",sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,4.6vw,52px);font-weight:700;color:var(--ox);max-width:20ch}
+h2{font-size:clamp(26px,3vw,36px);font-weight:600;color:var(--ox);max-width:28ch}
+h3{font-size:20px;font-weight:600}
+p{margin:.6em 0;max-width:68ch}
+a{color:var(--red)}
+.band{padding-block:clamp(32px,4.5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--soft)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding-block:12px}
+.links{display:contents}
+nav{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+nav b{font-family:"Inter Tight";color:var(--ox);font-size:17px;margin-right:auto}
+nav b i{font-style:normal;color:var(--red)}
+nav a{color:var(--ink);text-decoration:none;font-size:14px}
+nav a:hover,nav a.on{color:var(--red)}
+html{scroll-behavior:smooth}
+header[id],section[id]{scroll-margin-top:64px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset:2px;border-radius:2px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (max-width:600px){#art{display:none}}
+.lede{font-size:18px;color:var(--mute);margin-top:16px}
+.top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:48px;align-items:center}
+.art{position:relative;aspect-ratio:5/6;max-height:660px;width:100%;align-self:start;margin-top:-12px}
+.art svg{position:absolute;inset:0;width:100%;height:100%}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.kpi{background:var(--bg);padding:16px 18px}
+.kpi .num{font-size:clamp(32px,3.6vw,44px);font-weight:700;color:var(--ox)}
+.kpi .num.hot{color:var(--red)}
+.kpi span{display:block;font-size:14px;color:var(--mute);line-height:1.4;margin-top:6px}
+.chartcard{margin-top:36px;border-top:2px solid var(--ox);padding-top:18px}
+.chartcard h3{color:var(--ox)}
+.chartcard.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:40px;align-items:start}
+.chartcard.split .cap{margin-bottom:12px}
+@media (max-width:1000px){.chartcard.split{display:block}}
+.cap{font-size:14px;color:var(--mute);margin:4px 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin:14px 0 4px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.legend i.dash{width:18px;height:0;border-radius:0;border-top:2px dashed var(--red);vertical-align:4px}
+.fig{position:relative}
+.fig svg{display:block;width:100%}
+svg text{font-family:"IBM Plex Sans",sans-serif;font-size:14px;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 9px;border-radius:4px;white-space:nowrap;opacity:0;transition:opacity .12s}
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:32px;row-gap:0;margin-top:28px}
+.field{border-top:4px solid var(--ox);padding-top:16px;display:grid;grid-row:span 7;grid-template-rows:subgrid;row-gap:12px;align-content:start}
+.field h3{margin-bottom:4px}
+.field .stats{display:contents}
+.field .lever{align-self:stretch}
+.field.hot{border-color:var(--red)}
+.tag{font-size:13px;font-weight:600;color:var(--red)}
+.field .tag.calm{color:var(--mute)}
+.stats{display:grid;gap:12px;margin:6px 0}
+.stat{display:grid;gap:2px}
+.sn{font-family:"Inter Tight";font-weight:700;font-size:24px;color:var(--ox);display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;white-space:nowrap}
+.pt{font-size:16px;color:var(--red)}
+.sl{font-size:14px;color:var(--mute);line-height:1.35}
+.stat.cmp{border-top:1px solid var(--rule);padding-top:10px}
+.stat.cmp .sn,.stat.cmp .pt{color:var(--grey)}
+.stat.cmp .sn{font-size:20px}
+.field p{font-size:15px;margin:0}
+.qs{margin:.4em 0;padding-left:1.2em;max-width:64ch}
+.qs li{margin:.25em 0}
+.lever{font-size:14px;background:var(--soft);padding:10px 12px;border-left:3px solid var(--grey)}
+.alt .lever{background:var(--bg)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;margin-top:28px;align-items:start}
+.bars{display:grid;gap:14px;margin-top:14px}
+.brow{display:grid;grid-template-columns:minmax(9em,13em) minmax(0,1fr) 3.4em;gap:10px;align-items:center;font-size:14px}
+.track{position:relative;height:26px;background:var(--soft);border-radius:2px}
+.alt .track{background:var(--bg)}
+.track b{position:absolute;inset:0 auto 0 0;background:var(--ox);border-radius:2px}
+.track b.e{background:var(--grey);height:8px;top:auto;bottom:-10px}
+.brow .v{font-family:"Inter Tight";font-weight:700;font-size:17px;color:var(--ox);white-space:nowrap;text-align:right}
+.brow small{display:block;color:var(--mute);font-size:13px}
+.note{font-size:14px;color:var(--mute);border-left:3px solid var(--red);padding-left:12px;margin-top:18px}
+.compare{border-collapse:collapse;width:100%;font-size:15px;margin-top:20px}
+.compare th,.compare td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+.compare th{font-size:14px;color:var(--mute);font-weight:500}
+.compare td:first-child{font-weight:600;color:var(--ox);white-space:nowrap}
+.scroll{overflow-x:auto}
+.quad{display:grid;grid-template-columns:2.2em minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto;gap:8px;margin-top:16px}
+.quad .cell{background:var(--bg);border:1px solid var(--rule);padding:14px;min-height:118px;font:14px/1.45 "IBM Plex Sans",sans-serif;color:var(--ink);text-align:left;cursor:pointer;transition:border-color .15s,background .15s}
+.quad .cell:hover{border-color:var(--ox)}
+.quad .cell:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.quad .cell[aria-pressed=true]{border:2px solid var(--ox);background:var(--soft);padding:13px}
+.alt .quad .cell[aria-pressed=true]{background:color-mix(in srgb,var(--ox) 8%,var(--bg))}
+.ftabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+.ftabs button{font:500 14px "IBM Plex Sans",sans-serif;padding:8px 12px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:999px;cursor:pointer;min-height:40px}
+.ftabs button[aria-pressed=true]{background:var(--ox);border-color:var(--ox);color:#fff}
+.projnote{margin-top:22px;padding-top:14px;border-top:1px solid var(--rule);font-size:13px;line-height:1.55;color:var(--mute)}.projnote b{color:var(--ox);font-weight:600;margin-right:4px}
+.fread{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0 8px}
+.fread div{font-size:13px;color:var(--mute);line-height:1.3}
+.fread .num{display:block;font-size:26px;font-weight:700;color:var(--ox)}
+.quad .cell h4{margin:0 0 6px;font:600 16px "Inter Tight";color:var(--ox)}
+.quad .cell.risk{border-color:var(--red)}
+.ax{font-size:13px;color:var(--mute);display:flex;align-items:center;justify-content:center;text-align:center}
+.ax.v{writing-mode:vertical-rl;transform:rotate(180deg)}
+.stages{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;margin-top:24px}
+.stage h3{font-size:17px;color:var(--ox);border-bottom:2px solid var(--ox);padding-bottom:8px;margin-bottom:10px}
+.stage ul{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:14px;line-height:1.4}
+.stage li{padding-left:14px;position:relative}
+.stage li a{color:inherit;text-decoration:underline;text-decoration-color:var(--grey);text-underline-offset:2px}.stage li a:hover{color:var(--red);text-decoration-color:var(--red)}
+.stage li::before{content:"";position:absolute;left:0;top:.5em;width:7px;height:7px;border-radius:50%;background:var(--grey)}
+.stage li.ft::before{background:var(--red)}
+.stage li.ft{font-weight:600}
+.mtext{max-width:760px;margin:14px 0 18px}.mtext p{margin:0 0 12px}
+.mtop{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:40px;align-items:stretch}
+.msplit{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:start}.msplit .chartcard{margin-top:6px}
+@media (max-width:1000px){.msplit{display:block}}
+.mcols{columns:2;column-gap:48px;margin-top:16px}.mcols p{margin:0 0 12px;break-inside:avoid-column;max-width:none}.mlist{margin:0;padding-left:20px}.mlist li{margin:0 0 12px;break-inside:avoid-column}.mlist b{color:var(--ox)}
+.horiz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:28px}
+.hz{border-top:3px solid var(--ox);padding-top:14px;display:flex;flex-direction:column}
+.hz .when{font-size:13px;font-weight:600;color:var(--red);letter-spacing:.02em}
+.hz h3{font-size:20px;line-height:1.25;color:var(--ox);margin:6px 0 12px}
+.hz p{font-size:15px;line-height:1.55;margin:0 0 14px;max-width:none}
+.hz p a,.close a{color:inherit;text-decoration:underline;text-decoration-color:var(--grey);text-underline-offset:2px}
+.hz p a:hover{color:var(--red);text-decoration-color:var(--red)}
+.hz .rec{background:var(--soft);border-left:3px solid var(--ox);padding:12px 14px;font-size:14px}
+.hz .rec b{color:var(--ox)}
+.hz .rel{padding-top:6px}
+.hz .rel h4{font:600 12px "IBM Plex Sans",sans-serif;color:var(--mute);text-transform:uppercase;letter-spacing:.07em;margin:0 0 10px}
+.close{margin-top:32px;padding-top:16px;border-top:1px solid var(--rule)}
+@media(max-width:900px){.horiz{grid-template-columns:minmax(0,1fr);gap:36px}}
+@media (max-width:800px){.mcols{columns:1}}
+.futD,.ax .sm,.ftabs .sm{display:none}
+@media(max-width:600px){
+#futgrid{display:flex;flex-direction:column;gap:0}
+#futgrid>div{display:contents}
+#futgrid>div>*{order:3;min-width:0}
+#futgrid #proj{align-self:stretch;width:100%}
+#futgrid .fh{order:1}
+#futgrid .quad{order:2;grid-template-columns:1.5em minmax(0,1fr) minmax(0,1fr);gap:6px;margin:10px 0 6px}
+#futgrid #futT{order:4;margin:18px 0 4px}
+#futgrid .futD{order:4;display:block;margin:0;font-size:15px;line-height:1.5}
+#futgrid #fieldNote{order:5}
+#futgrid .projnote{order:6}
+.quad .cell{min-height:0;padding:10px 9px}
+.quad .cell[aria-pressed=true]{padding:9px 8px}
+.quad .cell h4{margin:0;font-size:14px;line-height:1.25}
+.quad .cell .d,.ax .lg,.ftabs .lg{display:none}
+.ax .sm,.ftabs .sm{display:inline}
+.ax{font-size:12px;line-height:1.25}
+#futgrid .ftabs{margin:4px 0 2px}
+.ftabs button{font-size:13px;padding:5px 10px;min-height:34px}
+.fread{margin:8px 0 4px;gap:8px}
+.fread .num{font-size:22px}
+}
+.limits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 40px;margin-top:20px}
+.limits div{font-size:15px;border-top:1px solid var(--rule);padding-top:12px}
+.limits b{color:var(--ox)}
+footer{border-top:1px solid var(--rule);font-size:14px;color:var(--mute)}
+footer .credit{display:inline-block;margin-top:8px}footer a{color:inherit}
+@media(max-width:900px){.fields{row-gap:36px}.top,.two{grid-template-columns:minmax(0,1fr);gap:28px}.art{aspect-ratio:16/9;max-height:300px}.fields{grid-template-columns:minmax(0,1fr)}.stages{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.limits{grid-template-columns:minmax(0,1fr)}.brow{grid-template-columns:minmax(0,1fr) 3.2em}.brow .lab{grid-column:1/-1}.stages{grid-template-columns:minmax(0,1fr)}.compare{font-size:14px}.compare td:first-child{white-space:normal}nav .links{display:none}}
+.kick{font-size:13px;font-weight:600;color:var(--red);letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+nav b a{color:inherit;text-decoration:none}
+nav .back{display:inline}
+.backlink{margin-top:28px;font-size:15px}.backlink a{color:var(--ox)}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b><a href="index.html">CET Talent <i>Tracker</i></a></b><a class="back" href="index.html#policy">← Back to the tracker</a></div></nav>
+<main>
+<section class="band" id="appendix"><div class="wrap">
+  <div class="kick">Appendix</div>
+  <h2>Proposals along the pipeline, and the five that fast-track top talent</h2>
+  <p>We scanned current federal and state proposals along the pipeline. Highlighted items identify talented students early and speed them toward research careers, the focus of our simulator.</p>
+  <p class="cap">Items link to the bill, rule or main analysis behind them.</p>
+  <div class="stages">
+    <div class="stage"><h3>K-12</h3><ul><li class="ft"><a href="https://www.legis.iowa.gov/docs/publications/LGE/91/attachments/SF2220.html">Universal gifted screening and automatic advanced-math enrollment</a></li><li class="ft"><a href="https://www.thefai.org/posts/winning-the-talent-race-a-national-strategy-for-identifying-and-developing-america-s-future">National K-12 advanced talent strategy (revived young-scholar programs)</a></li><li><a href="https://www.edweek.org/teaching-learning/which-states-are-overhauling-math-education-see-our-tracker/2026/07">State math achievement laws</a></li><li><a href="https://www.k12dive.com/news/most-states-still-dont-tie-ai-literacy-and-computer-science-together/807525/">Computer science and AI graduation requirements</a></li><li><a href="https://www.brookings.edu/articles/the-stem-teacher-workforce-in-high-need-settings-evidence-on-trends-challenges-and-the-role-of-the-noyce-program">STEM teacher pay and Noyce scholarships</a></li></ul></div>
+    <div class="stage"><h3>Undergraduate</h3><ul><li class="ft"><a href="https://ccrc.tc.columbia.edu/wp-content/uploads/2026/07/dual-enrollment-policy-brief.pdf">Dual enrollment</a></li><li><a href="https://www.rand.org/pubs/research_reports/RRA4772-1.html">Reduced-credit and three-year bachelor's degrees</a></li><li><a href="https://www.brookings.edu/articles/what-are-community-college-bachelors-degrees-and-how-much-do-their-graduates-earn">Community college bachelor's degrees</a></li><li><a href="https://www.ed.gov/about/news/press-release/us-department-of-education-issues-final-rule-create-new-workforce-pell-grant-program">Workforce Pell grants</a></li></ul></div>
+    <div class="stage"><h3>Workforce</h3><ul><li><a href="https://www.npr.org/2026/03/08/nx-s1-5719246/trump-set-a-target-of-1-million-apprenticeships-heres-how-thats-going">One million apprentices goal</a></li></ul></div>
+    <div class="stage"><h3>Graduate and PhD</h3><ul><li class="ft">Accelerated bachelor's-to-PhD (<a href="https://www.young.senate.gov/newsroom/press-releases/young-introduces-bill-to-increase-american-scientists-and-engineers/">PHD Talent Act</a>; <a href="https://www.energy.gov/articles/energy-department-launches-genesis-mission-graduate-fellowship-advance-american-scientific">Department of Energy (DOE) Genesis Mission fellowship</a>)</li><li class="ft"><a href="https://www.aip.org/fyi/nsf-graduate-research-fellowships-expected-to-fall-next-year">National Science Foundation (NSF) graduate fellowships, now being cut</a></li></ul></div>
+    <div class="stage"><h3>Immigration</h3><ul><li><a href="https://budgetmodel.wharton.upenn.edu/p/2026-08-03-effects-of-the-new-100000-fee-and-wage-weighted-lottery-on-the-h-1b-visa/">H-1B visa $100,000 fee and wage-weighted lottery</a></li><li><a href="https://natlawreview.com/article/dhs-proposes-new-opt-fees-what-it-means-f-1-students-schools-employers">Optional Practical Training (OPT) fee rule</a></li><li>End of duration-of-status admission</li><li><a href="https://www.nafsa.org/issue-brief-keep-stem-talent-act-2025">Keep STEM Talent Act</a>; <a href="https://www.fragomen.com/insights/united-states-trump-administration-launches-gold-card-program-allowing-foreign-nationals-to-obtain-permanent-residence-through-payments-of-dollar1-million-or-more.html">Gold Card</a></li></ul></div>
+  </div>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">CET Talent Tracker. An exploratory comparison using existing evidence. Sources: conference programs and journal records, OpenAlex, ORCID, National Science Foundation Survey of Earned Doctorates, Hoover-HAI <i>2026 US Talent Report</i>, National Assessment of Educational Progress (NAEP).<br><span class="credit">Research, analysis and site built with <a href="https://claude.ai">Claude</a>, an AI model by Anthropic. Data and code: <a href="https://github.com/alexiscathcabrera-create/cet-talent-tracker">GitHub</a>.</span></div></footer>
+</body>
+</html>
