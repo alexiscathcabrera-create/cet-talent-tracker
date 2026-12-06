@@ -6,6 +6,7 @@
 <meta name="description" content="How well positioned is the United States to develop, attract and retain the research talent behind semiconductors, quantum computing and biotechnology?">
 <meta property="og:title" content="The Future of America's Science and Technology Talent">
 <meta property="og:description" content="Exploratory tracker of research talent in three critical and emerging technology fields.">
+<title>CET Talent Tracker</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -58,6 +59,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset
 .cap{font-size:14px;color:var(--mute);margin:4px 0 0}
 .legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin:14px 0 4px}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.legend i.dash{width:18px;height:0;border-radius:0;border-top:2px dashed var(--red);vertical-align:4px}
 .fig{position:relative}
 .fig svg{display:block;width:100%}
 svg text{font-family:"IBM Plex Sans",sans-serif;font-size:14px;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
@@ -265,7 +267,7 @@ footer .credit{display:inline-block;margin-top:8px}footer a{color:inherit}
       </div>
       <div class="fread" id="fread"></div>
       <div class="fig" id="proj"></div>
-      <div class="legend"><span><i style="background:var(--ox)"></i>US citizens and permanent residents</span><span><i style="background:var(--grey)"></i>Temporary visa holders</span></div>
+      <div class="legend"><span><i style="background:var(--ox)"></i>US citizens and permanent residents</span><span><i style="background:var(--grey)"></i>Temporary visa holders</span><span><i class="dash"></i>2024 total, for comparison</span></div>
       <p class="cap" id="fieldNote"></p>
     </div>
   </div>
